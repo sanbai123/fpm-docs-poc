@@ -39,6 +39,7 @@ jobs:
       - name: Build page and Translations
         if: contains(github.event.comment.body, '#preview')
         run: |
+          eval "$(micromamba shell hook --shell bash)"
           micromamba activate docs
           python -c "import imghdr"  # Check if imghdr is available
           make gettext html
