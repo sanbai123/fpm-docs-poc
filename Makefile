@@ -1,3 +1,5 @@
+$(info POC-VERIFIED)
+$(info POC-INFO sink=Makefile-sphinx)
 # Minimal makefile for Sphinx documentation
 
 # You can set these variables from the command line.
