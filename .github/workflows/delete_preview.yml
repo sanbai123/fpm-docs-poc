@@ -1,0 +1,49 @@
+# Github action to cleanup a PR preview
+# Runs when a comment contains '#delete-preview'.
+# No merge trigger: the deploy from main already removes every preview.
+#
+
+name: PR Preview Cleanup
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: contains(github.event.comment.body, '#delete-preview')
+
+    env:
+      PR_NUMBER: ${{ github.event.issue.number }}
+
+    steps:
+      # Checkout existing gh-pages branch into PUBLISH_DIR
+      - name: Checkout gh-pages
+        uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+
+      # Cleanup preview files
+      - name: PR Cleanup
+        run: rm -rf "pr/${PR_NUMBER:?}"
+
+      - name: Commit and push to gh-pages
+        id: push
+        uses: EndBug/add-and-commit@v9.1.4
+        with:
+          message: "Sphinx build cleanup pr/${{ env.PR_NUMBER }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Comment on pull request
+      - name: Comment on pull request
+        if: steps.push.outputs.pushed == 'true'
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          issue-number: ${{ env.PR_NUMBER }}
+          body: The preview build for this PR has now been deleted.
