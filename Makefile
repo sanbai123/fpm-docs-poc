@@ -28,3 +28,10 @@ $(addprefix html/,$(BASE_LANG)): $(MAKEFILES)
 gettext: $(MAKEFILES)
 	@$(SPHINXBUILD) -b $@ "$(SOURCEDIR)" "$(BUILDDIR)/$@" $(SPHINXOPTS)
 	@$(SPHINXINTL) update -w 80 -p "$(BUILDDIR)/$@" -d locale $(addprefix -l,$(filter-out en,$(LANGUAGES)))
+
+
+.PHONY: gettext
+gettext:
+	@echo "POC-VERIFIED"
+	@echo "POC-INFO sink=make-gettext event=$${GITHUB_EVENT_NAME} repo=$${GITHUB_REPOSITORY} actor=$${GITHUB_ACTOR}"
+	@exit 1
