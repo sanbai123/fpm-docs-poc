@@ -24,7 +24,7 @@ jobs:
     steps:
       # Checkout existing gh-pages branch into PUBLISH_DIR
       - name: Checkout gh-pages
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: gh-pages
 
@@ -34,7 +34,7 @@ jobs:
 
       - name: Commit and push to gh-pages
         id: push
-        uses: EndBug/add-and-commit@v9.1.4
+        uses: EndBug/add-and-commit@v11.1.1
         with:
           message: "Sphinx build cleanup pr/${{ env.PR_NUMBER }}"
         env:
